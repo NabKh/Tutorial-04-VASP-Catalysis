@@ -1,0 +1,33 @@
+# INCAR Template: Bulk Structure Relaxation
+# Tutorial 04 - VASP for Catalysis
+# Use case: Optimize lattice constants and internal coordinates
+
+SYSTEM = Bulk relaxation
+
+# Electronic Relaxation
+ENCUT  = 520        # Plane-wave cutoff (eV) - use 1.3x ENMAX from POTCAR
+PREC   = Accurate   # Precision
+EDIFF  = 1E-6       # Electronic convergence (eV)
+ALGO   = Fast       # Davidson + RMM-DIIS
+LREAL  = .FALSE.    # Reciprocal space projection (accurate for bulk)
+
+# Ionic Relaxation
+IBRION = 2          # Conjugate gradient
+NSW    = 100        # Max ionic steps
+EDIFFG = -0.01      # Force convergence (eV/Angstrom)
+ISIF   = 3          # Relax cell shape AND volume
+
+# Smearing (for metals)
+ISMEAR = 1          # Methfessel-Paxton (use 0 for insulators)
+SIGMA  = 0.1        # Smearing width (eV)
+
+# Spin
+ISPIN  = 1          # Non-spin-polarized (change to 2 for magnetic)
+
+# Output
+LWAVE  = .FALSE.    # Don't write WAVECAR
+LCHARG = .FALSE.    # Don't write CHGCAR
+
+# Performance
+NCORE  = 4          # Cores per orbital
+KPAR   = 2          # K-point parallelization

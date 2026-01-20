@@ -1,0 +1,51 @@
+# INCAR Template: DFT+U Calculation
+# Tutorial 04 - VASP for Catalysis
+# Use case: Transition metal oxides (NiO, Fe2O3, TiO2, etc.)
+
+SYSTEM = DFT+U calculation
+
+# DFT+U SETTINGS (CRITICAL!)
+LDAU     = .TRUE.      # Enable DFT+U
+LDAUTYPE = 2           # Dudarev approach (U_eff = U - J)
+LDAUL    = 2 -1        # L quantum number: d=2, -1=no U
+                       # Order must match POTCAR!
+LDAUU    = 4.0 0.0     # U values (eV) - adjust for your system
+LDAUJ    = 0.0 0.0     # J values (eV) - usually 0 for Dudarev
+LDAUPRINT = 2          # Print occupation matrices
+LMAXMIX  = 4           # Mixing for d electrons
+
+# Common U values (PBE):
+# Fe(2+/3+): 4.0-4.3, Co(2+/3+): 3.3-3.5, Ni(2+): 6.0-6.4
+# Mn(2+/3+/4+): 3.5-4.0, Ti(4+): 3.0-4.0
+
+# Electronic Relaxation
+ENCUT  = 520           # Higher for oxides
+PREC   = Accurate
+EDIFF  = 1E-5
+ALGO   = All           # More robust for DFT+U
+LREAL  = Auto
+NELMIN = 6
+NELM   = 200
+
+# Ionic Relaxation
+IBRION = 2
+NSW    = 200
+EDIFFG = -0.02
+ISIF   = 2
+
+# Smearing
+ISMEAR = 0             # Gaussian (for insulators)
+SIGMA  = 0.05          # Small for insulators
+
+# Spin (required for most oxides)
+ISPIN  = 2
+MAGMOM = # SET THIS!
+
+# Output
+LORBIT = 11
+LWAVE  = .FALSE.
+LCHARG = .TRUE.
+
+# Performance
+NCORE  = 4
+KPAR   = 2

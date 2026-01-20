@@ -1,0 +1,86 @@
+{
+  "description": "Reference data for HER analysis using CHE model",
+  "units": {
+    "dG_H": "eV",
+    "exchange_current": "A/cm²",
+    "overpotential": "V"
+  },
+
+  "experimental_exchange_currents": {
+    "Pt": 1.0e-3,
+    "Pd": 2.0e-4,
+    "Ni": 6.0e-6,
+    "Fe": 2.5e-6,
+    "Co": 1.0e-5,
+    "Cu": 2.0e-7,
+    "Au": 4.0e-6,
+    "Ag": 4.0e-7,
+    "Mo": 1.0e-6,
+    "W": 1.0e-6,
+    "source": "Trasatti, J. Electroanal. Chem. (1972)"
+  },
+
+  "dft_hydrogen_adsorption": {
+    "description": "DFT (PBE) calculated ΔG_H* values",
+    "Pt111_fcc": -0.09,
+    "Pd111_fcc": -0.15,
+    "Ni111_fcc": -0.25,
+    "Fe110_hollow": -0.18,
+    "Co0001_hcp": -0.20,
+    "Cu111_fcc": 0.05,
+    "Au111_fcc": 0.38,
+    "Ag111_fcc": 0.42,
+    "MoS2_S_edge": 0.08,
+    "WS2_S_edge": 0.22,
+    "Ni3Fe111": -0.12,
+    "source": "Nørskov et al., J. Electrochem. Soc. (2005)"
+  },
+
+  "thermal_corrections": {
+    "description": "ZPE and entropy corrections at 298 K",
+    "ZPE_H2_gas": 0.27,
+    "TS_H2_gas": 0.41,
+    "ZPE_H_adsorbed_typical": 0.04,
+    "TS_H_adsorbed_typical": 0.00,
+    "net_correction": 0.24,
+    "comment": "ΔG_H* = ΔE_H* + 0.24 eV (approximate)"
+  },
+
+  "volcano_plot_data": {
+    "metals": ["Pt", "Pd", "Ni", "Fe", "Co", "Cu", "Au", "Ag", "Mo", "W"],
+    "dG_H": [-0.09, -0.15, -0.25, -0.18, -0.20, 0.05, 0.38, 0.42, -0.10, -0.05],
+    "log_i0": [-3.0, -3.7, -5.2, -5.6, -5.0, -6.7, -5.4, -6.4, -6.0, -6.0]
+  },
+
+  "reference_potentials": {
+    "SHE": 0.0,
+    "RHE_pH0": 0.0,
+    "RHE_pH7": -0.41,
+    "RHE_pH14": -0.83,
+    "comment": "RHE = SHE - 0.059*pH at 298 K"
+  },
+
+  "che_model_equations": {
+    "free_energy": "ΔG = ΔE + ΔZPE - TΔS + ΔG_pH + ΔG_U",
+    "pH_correction": "ΔG_pH = -kT * ln(10) * pH = -0.059 * pH (eV at 298K)",
+    "potential_correction": "ΔG_U = -n * e * U",
+    "HER_steps": [
+      "Volmer: H+ + e- + * → H*",
+      "Heyrovsky: H* + H+ + e- → H2 + *",
+      "Tafel: 2H* → H2 + 2*"
+    ]
+  },
+
+  "optimal_catalyst_criteria": {
+    "HER": {
+      "optimal_dG_H": 0.0,
+      "acceptable_range": [-0.2, 0.2],
+      "comment": "Sabatier principle: neither too strong nor too weak"
+    },
+    "OER": {
+      "optimal_dG_O": 1.6,
+      "optimal_dG_OH": 0.8,
+      "comment": "More complex - multiple intermediates"
+    }
+  }
+}

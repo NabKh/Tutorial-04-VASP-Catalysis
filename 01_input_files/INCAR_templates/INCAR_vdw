@@ -1,0 +1,53 @@
+# INCAR Template: van der Waals Corrected Calculation
+# Tutorial 04 - VASP for Catalysis
+# Use case: Weakly bound adsorbates (H2O, organics, physisorption)
+
+SYSTEM = vdW-corrected calculation
+
+# VAN DER WAALS CORRECTIONS
+IVDW   = 12            # DFT-D3(BJ) - Grimme with Becke-Johnson damping
+                       # Options:
+                       # 10 = DFT-D2 (Grimme 2006)
+                       # 11 = DFT-D3 (Grimme 2010)
+                       # 12 = DFT-D3(BJ) (recommended)
+                       # 20 = TS (Tkatchenko-Scheffler)
+                       # 21 = TS+SCS
+                       # 202 = MBD@rsSCS
+
+# Electronic Relaxation
+ENCUT  = 450
+PREC   = Accurate
+EDIFF  = 1E-5
+ALGO   = Fast
+LREAL  = Auto
+
+# Ionic Relaxation
+IBRION = 2
+NSW    = 200
+EDIFFG = -0.02
+POTIM  = 0.3
+ISIF   = 2
+
+# Smearing
+ISMEAR = 1
+SIGMA  = 0.1
+
+# Spin
+ISPIN  = 1
+
+# Dipole Corrections
+LDIPOL = .TRUE.
+IDIPOL = 3
+
+# Output
+LWAVE  = .FALSE.
+LCHARG = .FALSE.
+
+# Performance
+NCORE  = 4
+KPAR   = 2
+
+# Notes:
+# - Essential for: H2O, organics, 2D materials, physisorption
+# - DFT-D3(BJ) is most widely used and validated
+# - Adds ~10-20% to computation time

@@ -1,0 +1,45 @@
+# INCAR: Dimer method for TS refinement
+# Requires VASP compiled with VTST Tools
+
+SYSTEM = Dimer TS search
+
+# Dimer settings (VTST)
+ICHAIN  = 2           # Dimer method
+DdR     = 0.01        # Dimer separation (Angstrom)
+DRotMax = 4           # Max rotations per step
+DFNMin  = 0.01        # Min force for rotation
+DFNMax  = 1.0         # Max force for rotation
+
+# Electronic
+ENCUT   = 400
+PREC    = Accurate
+EDIFF   = 1E-6        # Tight for TS
+ALGO    = Fast
+LREAL   = Auto
+ISPIN   = 1
+
+# Smearing
+ISMEAR  = 1
+SIGMA   = 0.1
+
+# Ionic
+IBRION  = 3           # Required for VTST
+POTIM   = 0.0         # Use VTST optimizer
+IOPT    = 2           # LBFGS optimizer
+NSW     = 300
+EDIFFG  = -0.05
+
+# Surface corrections
+LDIPOL  = .TRUE.
+IDIPOL  = 3
+
+# Output
+LWAVE   = .FALSE.
+LCHARG  = .FALSE.
+
+NCORE   = 4
+
+# Notes:
+# 1. Start from approximate TS (e.g., from NEB)
+# 2. Create MODECAR with initial direction
+# 3. Dimer will find nearest saddle point

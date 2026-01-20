@@ -1,0 +1,40 @@
+# INCAR: Ni3Fe alloy slab - spin polarized
+# Example from Tutorial 04
+
+SYSTEM = Ni3Fe(111) surface
+
+# Spin polarization
+ISPIN  = 2
+MAGMOM = 9*2.5 27*0.6   # 9 Fe @ 2.5 muB, 27 Ni @ 0.6 muB
+
+# Electronic
+ENCUT  = 450
+PREC   = Accurate
+EDIFF  = 1E-5
+ALGO   = Fast
+LREAL  = Auto
+NELMIN = 5
+NELM   = 150
+
+# Relaxation
+IBRION = 2
+NSW    = 200
+EDIFFG = -0.02
+POTIM  = 0.3
+ISIF   = 2
+
+# Smearing
+ISMEAR = 1
+SIGMA  = 0.1
+
+# Dipole corrections (surface!)
+LDIPOL = .TRUE.
+IDIPOL = 3
+
+# Output
+LORBIT = 11
+LWAVE  = .FALSE.
+LCHARG = .TRUE.
+
+NCORE  = 4
+KPAR   = 2

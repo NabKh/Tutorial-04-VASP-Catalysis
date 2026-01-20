@@ -1,0 +1,74 @@
+{
+  "description": "Reference surface energies for common metal facets",
+  "units": "J/m²",
+  "method": "DFT (PBE)",
+  "source": "Literature compilation",
+
+  "Pt": {
+    "111": 1.49,
+    "100": 1.81,
+    "110": 1.68,
+    "comment": "Most stable: (111)"
+  },
+
+  "Pd": {
+    "111": 1.31,
+    "100": 1.64,
+    "110": 1.55,
+    "comment": "Most stable: (111)"
+  },
+
+  "Au": {
+    "111": 0.79,
+    "100": 0.92,
+    "110": 0.99,
+    "comment": "Most stable: (111), lowest surface energy of noble metals"
+  },
+
+  "Ag": {
+    "111": 0.78,
+    "100": 0.95,
+    "110": 0.96,
+    "comment": "Most stable: (111)"
+  },
+
+  "Cu": {
+    "111": 1.29,
+    "100": 1.47,
+    "110": 1.53,
+    "comment": "Most stable: (111)"
+  },
+
+  "Ni": {
+    "111": 1.92,
+    "100": 2.21,
+    "110": 2.37,
+    "comment": "Most stable: (111), higher than other FCC metals"
+  },
+
+  "Fe": {
+    "110": 2.37,
+    "100": 2.55,
+    "111": 2.69,
+    "comment": "BCC structure, most stable: (110)"
+  },
+
+  "Co": {
+    "0001": 2.12,
+    "10-10": 2.35,
+    "comment": "HCP structure, most stable: (0001) basal plane"
+  },
+
+  "Ti": {
+    "0001": 1.96,
+    "10-10": 2.18,
+    "comment": "HCP structure"
+  },
+
+  "calculation_notes": {
+    "formula": "γ = (E_slab - n·E_bulk) / (2·A)",
+    "slab_thickness": "6+ layers recommended",
+    "vacuum": "12+ Angstrom recommended",
+    "k_points": "Scale with surface area"
+  }
+}

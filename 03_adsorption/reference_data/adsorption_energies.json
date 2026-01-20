@@ -1,0 +1,99 @@
+{
+  "description": "Reference adsorption energies for common adsorbates on metal surfaces",
+  "units": "eV",
+  "method": "DFT (PBE)",
+  "convention": "E_ads = E(slab+ads) - E(slab) - E(gas), negative = favorable",
+
+  "H_adsorption": {
+    "description": "Atomic H referenced to 0.5*E(H2)",
+    "Pt111_fcc": -0.45,
+    "Pt111_hcp": -0.42,
+    "Pt111_ontop": -0.28,
+    "Pt111_bridge": -0.35,
+    "Pd111_fcc": -0.52,
+    "Ni111_fcc": -0.48,
+    "Cu111_fcc": -0.22,
+    "Au111_fcc": 0.12,
+    "Fe110_hollow": -0.35,
+    "NiFe111_fcc": -0.40,
+    "comment": "Optimal for HER: -0.1 to -0.3 eV (Sabatier)"
+  },
+
+  "CO_adsorption": {
+    "description": "CO molecule at preferred site",
+    "Pt111_ontop": -1.65,
+    "Pt111_bridge": -1.52,
+    "Pt111_fcc": -1.48,
+    "Pd111_fcc": -1.85,
+    "Ni111_fcc": -1.75,
+    "Cu111_ontop": -0.65,
+    "Au111_ontop": -0.25,
+    "Fe110_ontop": -1.82,
+    "Co0001_ontop": -1.55,
+    "comment": "CO binds C-down on most metals"
+  },
+
+  "O_adsorption": {
+    "description": "Atomic O referenced to 0.5*E(O2)",
+    "Pt111_fcc": -1.05,
+    "Pd111_fcc": -1.45,
+    "Ni111_fcc": -2.15,
+    "Cu111_fcc": -1.75,
+    "Au111_fcc": -0.15,
+    "Ag111_fcc": -0.55,
+    "Fe110_hollow": -2.85,
+    "comment": "Note: O2 has triplet ground state, needs ISPIN=2"
+  },
+
+  "OH_adsorption": {
+    "description": "OH radical",
+    "Pt111_bridge": -2.15,
+    "Pt111_ontop": -2.05,
+    "Pd111_bridge": -2.45,
+    "Ni111_fcc": -2.85,
+    "Au111_ontop": -1.65,
+    "comment": "Important OER/ORR intermediate"
+  },
+
+  "H2O_adsorption": {
+    "description": "Molecular water",
+    "Pt111_ontop": -0.25,
+    "Pd111_ontop": -0.30,
+    "Cu111_ontop": -0.20,
+    "Au111_ontop": -0.10,
+    "comment": "Weakly bound, needs vdW corrections (IVDW=12)"
+  },
+
+  "N_adsorption": {
+    "description": "Atomic N referenced to 0.5*E(N2)",
+    "Fe110_hollow": -1.25,
+    "Ru0001_hcp": -0.85,
+    "comment": "Important for ammonia synthesis"
+  },
+
+  "scaling_relations": {
+    "OH_vs_O": {
+      "slope": 0.50,
+      "intercept": 0.28,
+      "r_squared": 0.98,
+      "equation": "E(OH) = 0.50*E(O) + 0.28"
+    },
+    "OOH_vs_OH": {
+      "slope": 0.90,
+      "intercept": 3.20,
+      "r_squared": 0.95,
+      "equation": "E(OOH) = 0.90*E(OH) + 3.20"
+    }
+  },
+
+  "gas_phase_references": {
+    "H2": -6.77,
+    "O2_triplet": -9.86,
+    "N2": -16.64,
+    "CO": -14.79,
+    "CO2": -22.96,
+    "H2O": -14.22,
+    "CH4": -24.05,
+    "comment": "VASP/PBE values, verify with your POTCAR"
+  }
+}

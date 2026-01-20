@@ -1,0 +1,39 @@
+# INCAR Template: Surface Slab Relaxation
+# Tutorial 04 - VASP for Catalysis
+# Use case: Optimize surface structure with fixed bottom layers
+
+SYSTEM = Surface slab relaxation
+
+# Electronic Relaxation
+ENCUT  = 450        # Plane-wave cutoff (eV)
+PREC   = Accurate   # Precision
+EDIFF  = 1E-5       # Electronic convergence (eV)
+ALGO   = Fast       # Algorithm
+LREAL  = Auto       # Real-space projection (faster for slabs)
+NELMIN = 4          # Minimum electronic steps
+
+# Ionic Relaxation
+IBRION = 2          # Conjugate gradient
+NSW    = 200        # Max ionic steps
+EDIFFG = -0.02      # Force convergence (eV/Angstrom)
+POTIM  = 0.3        # Step size
+ISIF   = 2          # Fix cell, relax ions
+
+# Smearing
+ISMEAR = 1          # Methfessel-Paxton
+SIGMA  = 0.1        # Smearing width
+
+# Spin
+ISPIN  = 1          # Non-spin-polarized
+
+# Dipole Corrections (IMPORTANT for asymmetric slabs!)
+LDIPOL = .TRUE.     # Enable dipole correction
+IDIPOL = 3          # Dipole perpendicular to surface (z)
+
+# Output
+LWAVE  = .FALSE.
+LCHARG = .FALSE.
+
+# Performance
+NCORE  = 4
+KPAR   = 2

@@ -1,0 +1,46 @@
+# INCAR Template: NEB (Nudged Elastic Band) Calculation
+# Tutorial 04 - VASP for Catalysis
+# Use case: Find transition states and reaction barriers
+
+SYSTEM = NEB calculation
+
+# NEB SETTINGS (CRITICAL!)
+IMAGES  = 5            # Number of intermediate images
+SPRING  = -5.0         # Spring constant (eV/Ang^2)
+                       # Negative = VTST variable spring
+LCLIMB  = .FALSE.      # Start without climbing image
+                       # Set .TRUE. after initial relaxation!
+
+# For VTST-compiled VASP:
+# IOPT    = 2          # LBFGS optimizer (fast)
+# IOPT    = 7          # FIRE optimizer (robust)
+
+# Electronic Relaxation
+ENCUT  = 400
+PREC   = Accurate
+EDIFF  = 1E-5
+ALGO   = Fast
+LREAL  = Auto
+
+# Smearing
+ISMEAR = 1
+SIGMA  = 0.1
+
+# Ionic Relaxation
+IBRION = 3             # REQUIRED for NEB
+POTIM  = 0.0           # Use VTST optimizer
+NSW    = 500           # Max steps
+EDIFFG = -0.05         # Force convergence
+
+# Surface corrections
+LDIPOL = .TRUE.
+IDIPOL = 3
+
+# Output
+LWAVE  = .FALSE.
+LCHARG = .FALSE.
+NWRITE = 0
+
+# Performance
+NCORE  = 4
+# NPAR  = images       # For image parallelization

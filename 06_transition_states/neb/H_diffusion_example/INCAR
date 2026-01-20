@@ -1,0 +1,40 @@
+# INCAR: NEB for H diffusion on Pt(111)
+# fcc -> hcp transition
+
+SYSTEM = H diffusion Pt111 NEB
+
+# NEB settings
+IMAGES  = 5           # Intermediate images
+SPRING  = -5.0        # Spring constant (negative = VTST variable)
+LCLIMB  = .FALSE.     # Set .TRUE. after initial convergence
+
+# Electronic
+ENCUT   = 400
+PREC    = Accurate
+EDIFF   = 1E-5
+ALGO    = Fast
+LREAL   = Auto
+ISPIN   = 1
+
+# Smearing
+ISMEAR  = 1
+SIGMA   = 0.1
+
+# Ionic (NEB)
+IBRION  = 3           # Required for NEB
+POTIM   = 0.0         # Use VTST optimizer
+NSW     = 500
+EDIFFG  = -0.05       # Force convergence
+
+# Surface corrections
+LDIPOL  = .TRUE.
+IDIPOL  = 3
+
+# Output
+LWAVE   = .FALSE.
+LCHARG  = .FALSE.
+NWRITE  = 0
+
+# Parallelization
+NCORE   = 4
+# NPAR  = 5           # One per image for image-parallel

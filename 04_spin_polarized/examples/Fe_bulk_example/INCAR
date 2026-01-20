@@ -1,0 +1,29 @@
+# INCAR: BCC Fe bulk - spin polarized
+# Example from Tutorial 04
+
+SYSTEM = BCC Fe bulk ferromagnetic
+
+# Spin polarization (CRITICAL!)
+ISPIN  = 2
+MAGMOM = 2*2.5        # 2 Fe atoms, initial moment 2.5 muB each
+
+# Electronic
+ENCUT  = 450
+PREC   = Accurate
+EDIFF  = 1E-6
+ALGO   = Fast
+LREAL  = .FALSE.
+
+# No relaxation (single point)
+NSW    = 0
+
+# Smearing
+ISMEAR = 1
+SIGMA  = 0.1
+
+# Output
+LORBIT = 11           # Spin-resolved DOS
+LWAVE  = .FALSE.
+LCHARG = .TRUE.
+
+NCORE  = 4

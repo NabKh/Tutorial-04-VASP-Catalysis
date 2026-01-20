@@ -1,0 +1,40 @@
+# INCAR: NiO bulk - DFT+U calculation
+# Example from Tutorial 04
+
+SYSTEM = NiO rocksalt DFT+U
+
+# DFT+U settings (CRITICAL!)
+LDAU     = .TRUE.
+LDAUTYPE = 2              # Dudarev approach
+LDAUL    = 2 -1           # Ni: d-orbitals, O: no U
+LDAUU    = 6.4 0.0        # U values (eV)
+LDAUJ    = 0.0 0.0        # J values
+LDAUPRINT = 2
+LMAXMIX  = 4
+
+# Spin polarization (required!)
+ISPIN  = 2
+MAGMOM = 4*2.0 4*0.0      # 4 Ni @ 2.0 muB, 4 O @ 0.0
+
+# Electronic
+ENCUT  = 520
+PREC   = Accurate
+EDIFF  = 1E-5
+ALGO   = All              # More robust for DFT+U
+LREAL  = .FALSE.
+NELMIN = 6
+NELM   = 200
+
+# No relaxation
+NSW    = 0
+
+# Smearing (insulator)
+ISMEAR = 0
+SIGMA  = 0.05
+
+# Output
+LORBIT = 11
+LWAVE  = .FALSE.
+LCHARG = .TRUE.
+
+NCORE  = 4

@@ -1,0 +1,34 @@
+# INCAR Template: Static Single-Point Calculation
+# Tutorial 04 - VASP for Catalysis
+# Use case: Calculate energy/DOS without relaxation
+
+SYSTEM = Static calculation
+
+# Electronic Relaxation
+ENCUT  = 450        # Plane-wave cutoff (eV)
+PREC   = Accurate   # Precision
+EDIFF  = 1E-6       # Tight electronic convergence
+ALGO   = Fast       # Algorithm
+LREAL  = Auto       # Real-space projection
+
+# No Ionic Relaxation
+NSW    = 0          # No ionic steps
+
+# Smearing
+ISMEAR = -5         # Tetrahedron method (accurate DOS)
+# For metals during relaxation, use ISMEAR = 1, SIGMA = 0.1
+
+# Spin
+ISPIN  = 1          # Non-spin-polarized
+
+# DOS Output
+LORBIT = 11         # Projected DOS
+NEDOS  = 2001       # DOS points
+
+# Output
+LWAVE  = .FALSE.
+LCHARG = .TRUE.     # Keep charge for DOS/visualization
+
+# Performance
+NCORE  = 4
+KPAR   = 2
