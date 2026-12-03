@@ -60,7 +60,7 @@ Additionally, you need:
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/nkhossossi/Tutorial-04-VASP-Catalysis.git
+git clone https://github.com/NabKh/Tutorial-04-VASP-Catalysis.git
 cd Tutorial-04-VASP-Catalysis
 ```
 
